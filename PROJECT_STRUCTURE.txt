@@ -1,0 +1,61 @@
+ProjectPulse/
+├── ProjectPulse.csproj          # Файл проекта с зависимостями
+├── Program.cs                   # Точка входа приложения
+├── App.axaml                    # Конфигурация приложения с тёмной темой
+├── app.manifest                 # Манифест для Windows
+├── run.bat                      # Скрипт для запуска приложения
+├── README.md                    # Документация проекта
+│
+├── Core/                        # Основная бизнес-логика
+│   ├── Models/                  # Модели данных
+│   │   ├── Task.cs             # Модель задачи с статусами
+│   │   ├── Project.cs          # Модель проекта
+│   │   └── Sprint.cs           # Модель спринта
+│   ├── Services/               # Сервисы
+│   │   ├── DatabaseService.cs  # Работа с базой данных
+│   │   └── ReportService.cs    # Генерация отчётов
+│   └── Data/                   # Контекст базы данных
+│       └── ProjectPulseContext.cs # Entity Framework контекст
+│
+├── UI/                         # Пользовательский интерфейс
+│   ├── Views/                  # Представления (XAML)
+│   │   ├── MainWindow.axaml    # Главное окно
+│   │   ├── MainWindow.axaml.cs # Код главного окна
+│   │   ├── TaskBoardView.axaml # Канбан-доска
+│   │   └── TaskBoardView.axaml.cs # Код канбан-доски с drag-and-drop
+│   └── ViewModels/             # Модели представлений (MVVM)
+│       ├── MainViewModel.cs    # Главная модель представления
+│       └── TaskBoardViewModel.cs # Модель канбан-доски
+│
+├── Config/                     # Конфигурация
+│   └── settings.json           # Настройки приложения
+│
+└── Templates/                  # Шаблоны (зарезервировано для будущего использования)
+
+ОСОБЕННОСТИ РЕАЛИЗАЦИИ:
+
+✅ Кроссплатформенность: Windows, macOS, Linux
+✅ MVVM архитектура с привязкой данных
+✅ SQLite база данных с Entity Framework Core
+✅ Канбан-доска с 4 колонками статусов
+✅ Drag-and-drop для перемещения задач
+✅ CRUD операции для задач
+✅ Генерация CSV отчётов
+✅ Тёмная тема интерфейса
+✅ Настройки через JSON файл
+✅ Автоматическое создание базы данных
+
+ТЕХНОЛОГИИ:
+- .NET 8.0
+- Avalonia UI 11.0.10
+- Entity Framework Core 8.0.0
+- SQLite
+- MVVM Pattern
+- XAML для UI
+
+ЗАПУСК:
+1. dotnet restore
+2. dotnet build
+3. dotnet run
+или
+4. run.bat (Windows)

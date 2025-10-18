@@ -1,0 +1,173 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ProjectPulse.UI.ViewModels"
+             xmlns:models="using:ProjectPulse.Core.Models"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="600"
+             x:Class="ProjectPulse.UI.Views.TaskBoardView"
+             x:DataType="vm:TaskBoardViewModel">
+
+  <Design.DataContext>
+    <vm:TaskBoardViewModel />
+  </Design.DataContext>
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <!-- Toolbar -->
+    <Border Grid.Row="0" Background="#3C3C3C" Padding="15" Margin="0,0,0,10">
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <Button Content="Add Task" Command="{Binding AddTaskCommand}" 
+                Background="#007ACC" Foreground="White" Padding="15,8"/>
+        <Button Content="Edit Task" Command="{Binding EditTaskCommand}" 
+                Background="#28A745" Foreground="White" Padding="15,8"/>
+        <Button Content="Delete Task" Command="{Binding DeleteTaskCommand}" 
+                Background="#DC3545" Foreground="White" Padding="15,8"/>
+        <Button Content="Generate Report" Command="{Binding GenerateReportCommand}" 
+                Background="#6F42C1" Foreground="White" Padding="15,8"/>
+      </StackPanel>
+    </Border>
+
+    <!-- Kanban Board -->
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- Backlog Column -->
+      <Border Grid.Column="0" Background="#2D2D30" CornerRadius="8" Margin="5"
+              PointerEnter="OnColumnPointerEnter" 
+              PointerLeave="OnColumnPointerLeave"
+              PointerReleased="OnColumnPointerReleased">
+        <StackPanel>
+          <TextBlock Text="Backlog" FontSize="18" FontWeight="Bold" 
+                     Foreground="White" HorizontalAlignment="Center" Margin="10"/>
+          <ScrollViewer Height="500">
+            <ItemsControl ItemsSource="{Binding BacklogTasks}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:Task">
+                  <Border Background="#3C3C3C" CornerRadius="6" Margin="5" Padding="10"
+                          PointerPressed="OnTaskPointerPressed">
+                    <StackPanel>
+                      <TextBlock Text="{Binding Title}" FontWeight="Bold" 
+                                 Foreground="White" TextWrapping="Wrap"/>
+                      <TextBlock Text="{Binding Description}" FontSize="12" 
+                                 Foreground="#CCCCCC" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                      <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <TextBlock Text="Priority: " FontSize="10" Foreground="#CCCCCC"/>
+                        <TextBlock Text="{Binding Priority}" FontSize="10" Foreground="Orange"/>
+                      </StackPanel>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </StackPanel>
+      </Border>
+
+      <!-- In Progress Column -->
+      <Border Grid.Column="1" Background="#2D2D30" CornerRadius="8" Margin="5"
+              PointerEnter="OnColumnPointerEnter" 
+              PointerLeave="OnColumnPointerLeave"
+              PointerReleased="OnColumnPointerReleased">
+        <StackPanel>
+          <TextBlock Text="In Progress" FontSize="18" FontWeight="Bold" 
+                     Foreground="White" HorizontalAlignment="Center" Margin="10"/>
+          <ScrollViewer Height="500">
+            <ItemsControl ItemsSource="{Binding InProgressTasks}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:Task">
+                  <Border Background="#3C3C3C" CornerRadius="6" Margin="5" Padding="10"
+                          PointerPressed="OnTaskPointerPressed">
+                    <StackPanel>
+                      <TextBlock Text="{Binding Title}" FontWeight="Bold" 
+                                 Foreground="White" TextWrapping="Wrap"/>
+                      <TextBlock Text="{Binding Description}" FontSize="12" 
+                                 Foreground="#CCCCCC" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                      <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <TextBlock Text="Priority: " FontSize="10" Foreground="#CCCCCC"/>
+                        <TextBlock Text="{Binding Priority}" FontSize="10" Foreground="Orange"/>
+                      </StackPanel>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </StackPanel>
+      </Border>
+
+      <!-- Testing Column -->
+      <Border Grid.Column="2" Background="#2D2D30" CornerRadius="8" Margin="5"
+              PointerEnter="OnColumnPointerEnter" 
+              PointerLeave="OnColumnPointerLeave"
+              PointerReleased="OnColumnPointerReleased">
+        <StackPanel>
+          <TextBlock Text="Testing" FontSize="18" FontWeight="Bold" 
+                     Foreground="White" HorizontalAlignment="Center" Margin="10"/>
+          <ScrollViewer Height="500">
+            <ItemsControl ItemsSource="{Binding TestingTasks}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:Task">
+                  <Border Background="#3C3C3C" CornerRadius="6" Margin="5" Padding="10"
+                          PointerPressed="OnTaskPointerPressed">
+                    <StackPanel>
+                      <TextBlock Text="{Binding Title}" FontWeight="Bold" 
+                                 Foreground="White" TextWrapping="Wrap"/>
+                      <TextBlock Text="{Binding Description}" FontSize="12" 
+                                 Foreground="#CCCCCC" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                      <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <TextBlock Text="Priority: " FontSize="10" Foreground="#CCCCCC"/>
+                        <TextBlock Text="{Binding Priority}" FontSize="10" Foreground="Orange"/>
+                      </StackPanel>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </StackPanel>
+      </Border>
+
+      <!-- Done Column -->
+      <Border Grid.Column="3" Background="#2D2D30" CornerRadius="8" Margin="5"
+              PointerEnter="OnColumnPointerEnter" 
+              PointerLeave="OnColumnPointerLeave"
+              PointerReleased="OnColumnPointerReleased">
+        <StackPanel>
+          <TextBlock Text="Done" FontSize="18" FontWeight="Bold" 
+                     Foreground="White" HorizontalAlignment="Center" Margin="10"/>
+          <ScrollViewer Height="500">
+            <ItemsControl ItemsSource="{Binding DoneTasks}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:Task">
+                  <Border Background="#3C3C3C" CornerRadius="6" Margin="5" Padding="10"
+                          PointerPressed="OnTaskPointerPressed">
+                    <StackPanel>
+                      <TextBlock Text="{Binding Title}" FontWeight="Bold" 
+                                 Foreground="White" TextWrapping="Wrap"/>
+                      <TextBlock Text="{Binding Description}" FontSize="12" 
+                                 Foreground="#CCCCCC" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                      <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <TextBlock Text="Priority: " FontSize="10" Foreground="#CCCCCC"/>
+                        <TextBlock Text="{Binding Priority}" FontSize="10" Foreground="Orange"/>
+                      </StackPanel>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>
